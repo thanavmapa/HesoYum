@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red flower, grown by hand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/in-site.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<video id="cam" playsinline muted></video>
+
+<div id="start">
+  <h1>Grow a flower with your hands</h1>
+  <p>Left hand: open thumb and finger to grow the plant.<br>Right hand: open thumb and finger to bloom the flowers.<br>Turn a hand and the flowers turn with it.<br>Snap your thumb and middle finger to turn the lights off and on.</p>
+  <button id="go">Start camera</button>
+  <button id="demo">Watch the demo without a camera</button>
+</div>
+<div id="bar">
+  <button data-k="q"><b>Q</b>stop camera</button>
+  <button data-k="r"><b>R</b>record reel</button>
+  <button data-k="f"><b>F</b>lights</button>
+  <button data-k="h"><b>H</b>hide text</button>
+  <button data-k="s"><b>S</b>swap hands</button>
+  <button data-k="t"><b>T</b>turning on/off</button>
+  <button data-k="n"><b>N</b>new plant</button>
+  <button data-k="v"><b>V</b>screen shape</button>
+</div>
+<div id="msg" role="status"></div>
+<div id="count"></div>
+<div id="rec"></div>
+
+<script src="js/in-site-first.js"></script>
+<!-- the order matters: each file uses the ones above it -->
+<script src="js/settings.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/buffers.js"></script>
+<script src="js/screen.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/snap.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/tracker.js"></script>
+<script src="js/plant.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/main.js"></script>
+<script src="js/in-site.js"></script>
+</body>
+</html>

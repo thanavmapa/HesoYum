@@ -1,0 +1,168 @@
+@font-face { font-family: Title; src: url("font-title.woff2"); font-weight: 100 900; }
+@font-face { font-family: Text; src: url("font-text.woff2"); font-weight: 400 700; }
+
+* { box-sizing: border-box; }
+html {
+  color-scheme: dark;
+  /* First colours. The real ones are in my-stuff.js */
+  --c: #c4183a; --deep: #13060a; --tint: #7a1029; --ink: #f4e3d8;
+  --soft: color-mix(in srgb, var(--ink) 70%, var(--c));
+  --line: color-mix(in srgb, var(--ink) 22%, #0000);
+  --beat: 0;
+  background: var(--deep);
+}
+body { margin: 0; font: 17px/1.5 Text, sans-serif; color: var(--ink); overflow-x: clip; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: .34;
+  background: url("img/bg.png") center / cover, var(--tint);
+  background-blend-mode: multiply;
+  mix-blend-mode: screen;
+}
+h1, h2, h3, p { margin: 0; }
+h2 { font: 600 clamp(2.4rem, 5vw, 3.8rem)/1 Title, serif; text-align: center; text-wrap: balance; }
+
+button {
+  display: inline-block; min-height: 46px; padding: 10px 22px;
+  font: 500 1rem/1.4 Text, sans-serif; color: var(--ink); text-decoration: none;
+  background: none; border: 1px solid var(--line); border-radius: 99px;
+  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { button:hover { background: var(--ink); color: var(--deep); border-color: var(--ink); } }
+
+/* ---------- The top ---------- */
+.hero {
+  position: relative; display: flex; flex-direction: column; align-items: center; height: 100svh; min-height: 540px; overflow: hidden;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#flower { position: absolute; left: 0; top: 0; width: 100%; height: 80%; border: 0; pointer-events: none; opacity: 1; transition: opacity 1s; -webkit-mask: linear-gradient(#000 74%, #0000 99%); mask: linear-gradient(#000 74%, #0000 99%); }
+.asleep #flower { opacity: 0; }
+/* While the camera is on, the flower gets the whole space and its own buttons work. */
+.filming #flower { height: 100%; pointer-events: auto; -webkit-mask: none; mask: none; }
+.filming :is(h1, .shout, #hands, #tip) { visibility: hidden; }
+body:has(.filming) .strip { display: none; }
+body:has(.spot:not([hidden])) .filming #flower { height: calc(100% - 100px); }
+.hero h1 { position: relative; margin: auto 0 0; }
+#name {
+  padding: 0 .06em; border: 0; border-radius: .1em; background: none; color: var(--ink);
+  font: 700 min(15.5vw, 25vh, 15rem)/.86 Title, serif; white-space: nowrap; text-shadow: 0 0 26px #13060acc;
+}
+#name:hover { background: none; color: var(--ink); }
+#name span { display: inline-block; }
+#name i { display: inline-block; font-style: normal; transition: transform .18s, color .18s; }
+#name .gap { width: .2em; }
+.shout, .shout:hover { position: relative; margin: 0; padding: 4px 18px 10px; border: 0; background: none; color: var(--ink); font: 600 clamp(1.7rem, 3.6vw, 3.2rem)/1.1 Title, serif; text-shadow: 0 0 14px var(--deep), 0 0 5px var(--deep), 0 2px 3px var(--deep); }
+.bar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 16px clamp(12px, 3vw, 36px); cursor: default; }
+#hands { position: relative; margin-top: 8px; background: var(--c); border-color: var(--c); }
+@media (hover: hover) { #hands:hover { background: var(--ink); border-color: var(--ink); } }
+#tip { position: relative; min-height: 1.5em; margin: 8px 16px 58px; text-align: center; font-size: .95rem; text-shadow: 0 0 8px var(--deep), 0 0 3px var(--deep); }
+.hero h1, .shout, .bar, #hands { transition: opacity 1.4s .5s; }
+.asleep { overflow: hidden; }
+.asleep :is(.hero h1, .shout, .bar, #hands, .strip) { opacity: 0; }
+.bar > button { flex: none; background: color-mix(in srgb, var(--deep) 60%, #0000); }
+.playing { min-width: 0; display: flex; align-items: center; gap: 4px; }
+.playing .icon { flex: none; }
+.playing .title { min-width: 0; width: 15em; padding-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-shadow: 0 0 8px var(--deep), 0 0 3px var(--deep); }
+
+.icon { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; }
+.icon.round { background: var(--c); }
+.icon i { width: 16px; height: 18px; background: currentColor; }
+.play { margin-left: 3px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.on .play { margin: 0; clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+.skip { clip-path: polygon(0 0, 78% 45%, 78% 0, 100% 0, 100% 100%, 78% 100%, 78% 55%, 0 100%); }
+.skip.back { transform: scaleX(-1); }
+
+/* ---------- The CLICK ME strip ---------- */
+.strip {
+  position: fixed; left: 0; bottom: 8px; z-index: 7; display: flex; align-items: center; padding: 0 8px 0 0;
+  background: var(--deep); border: 1px solid var(--c); border-radius: 99px;
+  animation: run 19s linear infinite alternate;
+}
+.strip:hover, .strip:active { animation-play-state: paused; }
+.strip:has(:focus-visible) { animation: none; left: 10px; }
+.strip a { display: grid; place-items: center; min-width: 42px; height: 42px; color: var(--ink); text-decoration: none; }
+.strip .words { padding: 0 8px 0 18px; font-weight: 600; font-size: .82rem; letter-spacing: .28em; }
+.strip svg { width: 17px; height: 17px; fill: currentColor; transition: transform .2s; }
+@media (hover: hover) { .bar > button:hover { background: var(--ink); } .strip a:hover { color: color-mix(in srgb, var(--c) 60%, var(--ink)); } .strip a:hover svg { transform: scale(1.35); } }
+@keyframes run { from { transform: translateX(-102%); } to { transform: translateX(100vw); } }
+main { padding-bottom: 56px; } /* room for the strip under the last button */
+body:has(.spot:not([hidden])) .strip { bottom: 102px; }
+
+/* ---------- The picture made of letters ---------- */
+.portrait { padding-top: clamp(40px, 6vw, 80px); text-align: center; }
+#letters { display: block; width: 100%; height: min(86vh, 112vw, 860px); margin-bottom: 20px; cursor: crosshair; touch-action: pan-y; }
+
+/* ---------- Pictures ---------- */
+.film video { display: block; width: min(100% - 32px, 900px); aspect-ratio: 16 / 9; margin: 30px auto 0; border-radius: 14px; background: #000; box-shadow: 0 0 90px color-mix(in srgb, var(--c) 40%, #0000); }
+.film, .likes { padding-top: clamp(56px, 8vw, 100px); }
+.likes { text-align: center; }
+.box { position: relative; overflow: hidden; margin: 30px 0 24px; height: 500px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.row { display: flex; width: max-content; animation: slide 70s linear infinite; }
+.row.other { animation-duration: 80s; animation-direction: reverse; }
+.row img { flex: none; height: 200px; aspect-ratio: 1; object-fit: cover; margin-right: 18px; border-radius: 6px; }
+.row.other img { height: 264px; aspect-ratio: 2 / 3; }
+.box:hover .row { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.box.broken { user-select: none; -webkit-user-select: none; }
+.broken .row { display: none; }
+.thing { position: absolute; left: 0; top: 0; border-radius: 6px; cursor: grab; touch-action: none; will-change: transform; box-shadow: 0 6px 20px #0007; }
+.thing:active { cursor: grabbing; }
+
+/* ---------- Top of the city ---------- */
+.skyline { position: relative; padding: clamp(70px, 9vw, 120px) 0 56px; text-align: center; }
+.skyline h2 { font-size: clamp(3.4rem, 12.5vw, 11.5rem); font-weight: 700; line-height: .82; }
+#city { display: block; position: relative; width: 100%; height: min(78vh, 760px); margin-top: clamp(-120px, -7vw, -30px); cursor: pointer; touch-action: pan-y; }
+.source { position: absolute; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
+.under { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 22px; }
+#watch { background: var(--c); border-color: var(--c); }
+@media (hover: hover) { #watch:hover { background: var(--ink); } }
+#watching { width: fit-content; padding: 0; overflow: hidden; }
+#watching video { display: block; width: min(90vw, 48vh, 540px); aspect-ratio: 9 / 16; }
+#watching .x { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--deep); }
+
+/* ---------- Songs from Spotify ---------- */
+.spot { position: fixed; right: 14px; bottom: 14px; z-index: 8; width: 340px; height: 80px; border-radius: 14px; background: var(--deep); box-shadow: 0 0 0 2px var(--c), 0 14px 40px #000a; }
+.spot[hidden] { display: block; visibility: hidden; pointer-events: none; }
+body:has(.spot:not([hidden])) { padding-bottom: 104px; } /* so the player never covers the end of the page */
+.spot iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; }
+
+/* ---------- Pop-ups ---------- */
+dialog {
+  width: min(27em, 94vw); max-height: 92vh; overflow: auto; padding: 24px;
+  color: var(--ink); background: var(--deep); border: 1px solid var(--c); border-radius: 18px;
+}
+dialog::backdrop { background: color-mix(in srgb, var(--deep) 82%, #0000); backdrop-filter: blur(8px); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.top h2 { font-size: 2.3rem; text-align: left; }
+.x { width: 46px; height: 46px; padding: 0; border: 0; font-size: 1.7rem; line-height: 1; }
+.controls { display: flex; justify-content: center; gap: 12px; margin: 14px 0; }
+.time { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: .9rem; }
+input[type="range"] { flex: 1; min-width: 0; height: 36px; accent-color: var(--c); }
+#songList { list-style: none; margin: 14px 0; padding: 0; }
+#songList button {
+  display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  width: 100%; min-height: 56px; padding: 6px 10px; border: 0; border-radius: 8px; text-align: left;
+}
+#songList b, #songList small { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#songList small { font-weight: 400; font-size: .88rem; opacity: .75; }
+#songList [aria-current] { background: var(--c); color: var(--ink); }
+.credits { font-size: .85rem; color: var(--soft); }
+.credits a { color: inherit; }
+
+/* ---------- First screen ---------- */
+.gate { position: fixed; inset: 0; z-index: 20; display: grid; transition: opacity .6s; }
+.gate[hidden] { display: none; }
+.gate.out { opacity: 0; pointer-events: none; }
+#enter, #enter:hover { display: grid; place-content: center; justify-items: center; gap: 26px; width: 100%; height: 100%; border: 0; border-radius: 0; background: none; color: var(--ink); }
+#enter b { font: 600 clamp(2.6rem, 8vw, 4.4rem)/1 Title, serif; }
+#enter:focus-visible { outline: none; }
+#enter:focus-visible b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+@media (max-width: 700px) {
+  .spot { width: auto; left: 10px; right: 10px; bottom: 10px; }
+  .box { height: 420px; }
+  .row img { height: 150px; }
+  .row.other img { height: 220px; }
+  .playing .title { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .row { animation-play-state: paused; } .strip { animation: none; left: 10px; } }

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>thanavmapa</title>
+  <meta name="claude:search" content="A personal homepage in dark cherry red and cream with gothic lettering. It opens on a glowing red spider lily that grows behind the name and that visitors can grow and bloom with their own hands on camera. A portrait built from thousands of moving letters scatters into flowers when touched, sliding pictures can be knocked down and thrown, a city video plays inside a skyline that rises with the beat, a small strip of social links runs along the bottom, and shuffled music plays.">
+  <link rel="icon" href="img/head.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="gate" id="gate" hidden><button id="enter"><b>Tap to wake papa</b></button></div>
+
+  <main id="page">
+    <header class="hero" id="top">
+      <iframe id="flower" title="A red flower you can grow with your hands" allow="camera" tabindex="-1"></iframe>
+      <div class="bar">
+        <div class="playing">
+          <button data-do="back" class="icon" aria-label="Previous song"><i class="skip back"></i></button>
+          <button data-do="toggle" class="icon round" aria-label="Play or pause"><i class="play"></i></button>
+          <button data-do="next" class="icon" aria-label="Next song"><i class="skip"></i></button>
+          <span class="title"></span>
+        </div>
+        <button data-open="music">Songs</button>
+      </div>
+      <h1><button id="name"></button></h1>
+      <button class="shout" id="shout"></button>
+      <button id="hands"></button>
+      <p id="tip" role="status"></p>
+    </header>
+
+    <section class="portrait">
+      <canvas id="letters" role="img" aria-label="Portrait made of the letters of manav thapa sabka papa"></canvas>
+      <button id="nextPicture"></button>
+    </section>
+
+    <section class="film">
+      <h2 id="filmTitle"></h2>
+      <div id="film"></div>
+    </section>
+
+    <section class="likes">
+      <h2 id="likesTitle"></h2>
+      <div class="box" id="box">
+        <div class="row" id="covers"></div>
+        <div class="row other" id="posters"></div>
+      </div>
+      <button id="breaker" aria-pressed="false"></button>
+    </section>
+
+    <section class="skyline">
+      <h2 id="cityTitle"></h2>
+      <canvas id="city" role="img" aria-label="Skyline of towers filled with a video from the top of the city"></canvas>
+      <div class="under"><p id="cityLine"></p><button id="watch"></button></div>
+    </section>
+  </main>
+
+  <nav class="strip" id="strip" aria-label="My links"></nav>
+
+  <dialog id="music" aria-labelledby="listName">
+    <div class="top"><h2 id="listName"></h2><button class="x" data-close aria-label="Close">&times;</button></div>
+    <p class="title" aria-live="polite"></p>
+    <div class="controls">
+      <button data-do="back" class="icon" aria-label="Previous song"><i class="skip back"></i></button>
+      <button data-do="toggle" class="icon round" aria-label="Play or pause"><i class="play"></i></button>
+      <button data-do="next" class="icon" aria-label="Next song"><i class="skip"></i></button>
+    </div>
+    <label class="time"><span id="at">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Song position"><span id="total">0:00</span></label>
+    <label class="time">Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.6"></label>
+    <ol id="songList"></ol>
+    <p class="credits" id="credits"></p>
+  </dialog>
+
+  <dialog id="watching" aria-labelledby="cityTitle"><button class="x" data-close aria-label="Close">&times;</button><div id="cityFull"></div></dialog>
+
+  <div class="spot" id="spot" hidden><div id="spotFrame"></div></div>
+
+  <audio id="audio"></audio>
+  <script src="my-stuff.js"></script>
+  <script src="beat.js"></script>
+  <script src="main.js"></script>
+  <script src="fun.js"></script>
+  <script src="flower.js"></script>
+  <script src="social.js"></script>
+  <script src="city.js"></script>
+  <script src="faces.js"></script>
+  <script src="letters.js"></script>
+</body>
+</html>

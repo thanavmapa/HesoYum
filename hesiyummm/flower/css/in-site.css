@@ -1,0 +1,7 @@
+/* Only for the flower inside the homepage. style.css is the original. */
+html, body { background: #13060a; }
+#start { display: none !important; }
+#msg { top: 86px; }
+#rec { top: 86px; }
+#bar button { background: #13060ae6; }
+@media (max-width: 700px) { #bar :is([data-k="h"], [data-k="s"], [data-k="t"], [data-k="v"]) { display: none; } }
